@@ -1,0 +1,722 @@
+EX 11:
+TC 1:
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+public class JDBCTest {
+   public static void main(String[] args) {
+       String url = "jdbc:mysql://localhost:3306/employees?useSSL=false&serverTimezone=UTC";
+       String user = "root";
+       String password = "12345";
+       System.out.println("Ranjith Kumar N");
+       System.out.println("2117240070250");
+       try {
+           Class.forName("com.mysql.cj.jdbc.Driver");
+           Connection conn = DriverManager.getConnection(url, user, password);
+           System.out.println("Connected");
+           conn.close();
+       } catch (ClassNotFoundException e) {
+           System.out.println("Driver not found");
+           e.printStackTrace();
+       } catch (SQLException e) {
+           System.out.println("Connection failed: " + e.getMessage());
+       }
+   }
+}
+TC 2:
+package Hello;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import java.sql.SQLException;
+
+public class EmployeeSelect {
+    public static void main(String[] args) {
+        String url = "jdbc:mysql://localhost:3306/your_database_name?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+        String user = "root";
+        String password = "12345";
+        System.out.println("Ranjith Kumar N");
+        System.out.println("2117240070250");
+        try {
+            // 1. Load the MySQL driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // 2. Connect to database
+            Connection conn = DriverManager.getConnection(url, user, password);
+            System.out.println("Connected successfully!");
+
+            // 3. Create statement object
+            Statement stmt = conn.createStatement();
+
+            // 4. Execute SELECT query
+            String query = "SELECT emp_id, emp_name, emp_salary FROM employees";
+            ResultSet rs = stmt.executeQuery(query);
+
+            // 5. Display results
+            System.out.println("\n--- Employee Details ---");
+            while (rs.next()) {
+                int id = rs.getInt("emp_id");
+                String name = rs.getString("emp_name");
+                double salary = rs.getDouble("emp_salary");
+                System.out.println("ID: " + id + ", Name: " + name + ", Salary: " + salary);
+            }
+
+            // 6. Close connections
+            rs.close();
+            stmt.close();
+            conn.close();
+
+        } catch (ClassNotFoundException e) {
+            System.out.println("MySQL Driver not found!");
+            e.printStackTrace();
+        } catch (SQLException e) {
+            System.out.println("SQL Error: " + e.getMessage());
+        }
+    }
+}
+TC 3:
+package Hello;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.ResultSet;
+
+public class JDBCTest {
+    public static void main(String[] args) {
+        // Database credentials (use correct ones for connection)
+        String url = "jdbc:mysql://localhost:3306/employees?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+        String user = "root";     
+        String password = "1235"; 
+        System.out.println("Ranjith Kumar N");
+        System.out.println("2117240070250");
+        try {
+            // 1. Load MySQL Driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // 2. Connect to database
+            Connection conn = DriverManager.getConnection(url, user, password);
+            
+            System.out.println("Connected successfully!");
+
+            // 3. Create Statement
+            Statement stmt = conn.createStatement();
+
+            // ------------------------------
+            // Test case input examples:
+            // String query = "";  // Empty query → Output: No result
+            // String query = "SELECT * FROM student"; // Valid query
+            String query = "SELEC * FRM student"; // Malformed SQL → Output: SQLSyntaxErrorException
+            // ------------------------------
+
+            if (query.trim().isEmpty()) {
+                System.out.println("No result");
+            } else {
+                try {
+                    ResultSet rs = stmt.executeQuery(query);
+                    boolean hasRows = false;
+                    while (rs.next()) {
+                        hasRows = true;
+                        int id = rs.getInt("id");
+                        String name = rs.getString("name");
+                        int age = rs.getInt("age");
+                        String department = rs.getString("department");
+
+                        System.out.println("ID: " + id + ", Name: " + name + ", Age: " + age + ", Department: " + department);
+                    }
+                    if (!hasRows) {
+                        System.out.println("No result");
+                    }
+                    rs.close();
+                } catch (SQLException e) {
+                    // Specifically handle malformed SQL
+                    if (e instanceof java.sql.SQLSyntaxErrorException) {
+                        System.out.println("SQLSyntaxErrorException: Malformed SQL query!");
+                    } else {
+                        System.out.println("SQL Error: " + e.getMessage());
+                    }
+                }
+            }
+
+            stmt.close();
+            conn.close();
+
+        } catch (ClassNotFoundException e) {
+            System.out.println("MySQL Driver not found!");
+        } catch (SQLException e) {
+            if (e.getMessage().contains("Access denied")) {
+                System.out.println("Access denied: Invalid username or password!");
+            } else {
+                System.out.println("SQL Error: " + e.getMessage());
+            }
+        }
+    }
+}
+TC 4:
+package Hello;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.ResultSet;
+
+public class JDBCTest {
+    public static void main(String[] args) {
+        // You can switch between valid/invalid credentials for testing
+        String url = "jdbc:mysql://localhost:3306/employees?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+        String user = "root";     // change to "wrong_user" for invalid test
+        String password = "12345"; // change to "wrong_pass" for invalid test
+        System.out.println("Ranjith Kumar N");
+        System.out.println("2117240070250");
+        try {
+            // 1. Load MySQL Driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // 2. Connect to database
+            Connection conn = DriverManager.getConnection(url, user, password);
+            System.out.println("Connected successfully!");
+
+            // 3. Create Statement
+            Statement stmt = conn.createStatement();
+
+            // 4. Execute query
+            String query = ""; // intentionally empty query
+            if (query.trim().isEmpty()) {
+                System.out.println("No result");
+            } else {
+                ResultSet rs = stmt.executeQuery(query);
+
+                boolean hasRows = false;
+                while (rs.next()) {
+                    hasRows = true;
+                    int id = rs.getInt("id");
+                    String name = rs.getString("name");
+                    int age = rs.getInt("age");
+                    String department = rs.getString("department");
+
+                    System.out.println("ID: " + id + ", Name: " + name + ", Age: " + age + ", Department: " + department);
+                }
+
+                if (!hasRows) {
+                    System.out.println("No result");
+                }
+
+                rs.close();
+            }
+
+            stmt.close();
+            conn.close();
+
+        } catch (ClassNotFoundException e) {
+            System.out.println("MySQL Driver not found!");
+        } catch (SQLException e) {
+            if (e.getMessage().contains("Access denied")) {
+                System.out.println("Access denied: Invalid username or password!");
+            } else {
+                System.out.println("SQL Error: " + e.getMessage());
+            }
+        }
+    }
+}
+TC 5:
+package Hello;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.ResultSet;
+
+public class JDBCTest {
+    public static void main(String[] args) {
+        // Database credentials (use correct ones for connection)
+        String url = "jdbc:mysql://localhost:3306/employees?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC";
+        String user = "root";     
+        String password = "12345"; 
+        System.out.println("Ranjith Kumar N");
+        System.out.println("2117240070250");
+        try {
+            // 1. Load MySQL Driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // 2. Connect to database
+            Connection conn = DriverManager.getConnection(url, user, password);
+         
+            System.out.println("Connected successfully!");
+
+            // 3. Create Statement
+            Statement stmt = conn.createStatement();
+
+            // ------------------------------
+            // Test case input examples:
+            // String query = "";  // Empty query → Output: No result
+            // String query = "SELECT * FROM student"; // Valid query
+            String query = "SELEC * FRM student"; // Malformed SQL → Output: SQLSyntaxErrorException
+            // ------------------------------
+
+            if (query.trim().isEmpty()) {
+                System.out.println("No result");
+            } else {
+                try {
+                    ResultSet rs = stmt.executeQuery(query);
+                    boolean hasRows = false;
+                    while (rs.next()) {
+                        hasRows = true;
+                        int id = rs.getInt("id");
+                        String name = rs.getString("name");
+                        int age = rs.getInt("age");
+                        String department = rs.getString("department");
+
+                        System.out.println("ID: " + id + ", Name: " + name + ", Age: " + age + ", Department: " + department);
+                    }
+                    if (!hasRows) {
+                        System.out.println("No result");
+                    }
+                    rs.close();
+                } catch (SQLException e) {
+                    // Specifically handle malformed SQL
+                    if (e instanceof java.sql.SQLSyntaxErrorException) {
+                        System.out.println("SQLSyntaxErrorException: Malformed SQL query!");
+                    } else {
+                        System.out.println("SQL Error: " + e.getMessage());
+                    }
+                }
+            }
+
+            stmt.close();
+            conn.close();
+
+        } catch (ClassNotFoundException e) {
+            System.out.println("MySQL Driver not found!");
+        } catch (SQLException e) {
+            if (e.getMessage().contains("Access denied")) {
+                System.out.println("Access denied: Invalid username or password!");
+            } else {
+                System.out.println("SQL Error: " + e.getMessage());
+            }
+        }
+    }
+}
+Ex 12 
+package Hello;
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+
+public interface MyService extends Remote {
+    String processRequest(String message) throws RemoteException;
+}
+package Hello;
+
+import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
+import java.time.LocalDateTime;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors; // 🛑 NEW IMPORT
+
+public class MyServiceImpl extends UnicastRemoteObject implements MyService {
+	private static final long serialVersionUID = 1L; // ✅ Add this line
+    // 🛑 NEW: Define a fixed-size thread pool (e.g., 4 threads)
+    private final ExecutorService executorService; 
+
+    protected MyServiceImpl() throws RemoteException {
+        super();
+        // 🛑 NEW: Initialize the thread pool
+        // This pool will only create up to 4 worker threads total.
+        this.executorService = Executors.newFixedThreadPool(4); 
+        System.out.println("Server initialized with a 4-thread pool.");
+    }
+
+    @Override
+    public String processRequest(String message) throws RemoteException {
+        
+        // 🛑 CHANGE: Submit the work to the thread pool instead of spawning a new Thread
+        executorService.submit(() -> {
+            String threadName = Thread.currentThread().getName();
+            System.out.println("[" + LocalDateTime.now() + "] Worker " + threadName + " started for: " + message);
+            try {
+                // simulate work
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            System.out.println("[" + LocalDateTime.now() + "] Worker " + threadName + " finished for: " + message);
+        });
+        // ----------------------------------------------------------------------------------------
+
+        // return immediate acknowledgement to client
+        return "ACK: " + message + " (handled by server thread: " + Thread.currentThread().getName() + ")";
+    }
+    
+    // Optional: Add a shutdown method to close the pool when the server is stopped gracefully
+    public void shutdown() {
+        executorService.shutdown();
+        System.out.println("Thread pool shut down.");
+    }
+}
+package Hello;
+
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
+
+public class RMIServer {
+    public static void main(String[] args) {
+        MyServiceImpl service = null;
+        try {
+            // 1. create and export service
+            service = new MyServiceImpl(); // 🛑 Now initializes the thread pool
+
+            // 2. create registry on default port 1099 
+            Registry registry = LocateRegistry.createRegistry(1079);
+
+            // 3. bind service
+            registry.rebind("MyService", service);
+
+            System.out.println("RMI Server started and bound 'MyService' on port 1099.");
+        } catch (Exception e) {
+            System.err.println("Server exception: " + e.getMessage());
+            e.printStackTrace();
+        } 
+        
+        // Note: In Eclipse, simply stopping the process will usually shut down the JVM, 
+        // but adding a shutdown hook is the proper way to ensure cleanup.
+        if (service != null) {
+            final MyServiceImpl finalService = service;
+            Runtime.getRuntime().addShutdownHook(new Thread(finalService::shutdown));
+        }
+    }
+}
+package Hello;
+
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
+
+public class RMIClient {
+    public static void main(String[] args) {
+        String serverHost = "localhost"; // change if server on other machine
+        try {
+            // 1. Get the RMI Registry reference
+            Registry registry = LocateRegistry.getRegistry(serverHost, 1079);
+            
+            // 2. Attempt to look up the service using the WRONG name
+            System.out.println("Client attempting to look up service 'BadName'...");
+            MyService stub = (MyService) registry.lookup("BadName"); // 🛑 THIS WILL FAIL
+            
+            // 3. This line will not be reached due to the exception above
+            String resp = stub.processRequest("Hello from client at " + System.currentTimeMillis());
+            System.out.println("Client received: " + resp);
+
+        } catch (Exception e) {
+            // 4. The client catches the java.rmi.NotBoundException
+            System.err.println("Client exception: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+}
+Ex 13:
+package Hello;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.text.DecimalFormat;
+
+public class TemperatureConverter extends JFrame implements ActionListener {
+	private static final long serialVersionUID = 1L; // ✅ Add this line
+    // GUI Components
+    private final JTextField inputField;
+    private final JLabel resultLabel;
+    private final JButton toCelsiusButton;
+    private final JButton toFahrenheitButton;
+
+    // Decimal formatter for rounding results
+    private static final DecimalFormat df = new DecimalFormat("0.00");
+
+    public TemperatureConverter() {
+        // 1. Configure the Main Frame
+        setTitle("Temperature Converter");
+        setSize(400, 200);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new GridLayout(4, 1, 10, 10));
+        setLocationRelativeTo(null); // Center the window
+
+        // 2. Initialize Components (Input, Labels, Buttons)
+        inputField = new JTextField(10);
+        resultLabel = new JLabel("Enter temperature and choose conversion.", JLabel.CENTER);
+        toCelsiusButton = new JButton("Convert to Celsius (°C)");
+        toFahrenheitButton = new JButton("Convert to Fahrenheit (°F)");
+
+        // 3. Add Listeners to Buttons
+        toCelsiusButton.addActionListener(this);
+        toFahrenheitButton.addActionListener(this);
+
+        // 4. Design/Add components to the Frame
+        // Input Panel
+        JPanel inputPanel = new JPanel();
+        inputPanel.add(new JLabel("Temperature:"));
+        inputPanel.add(inputField);
+
+        // Button Panel
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.add(toCelsiusButton);
+        buttonPanel.add(toFahrenheitButton);
+
+        // Add components to the frame
+        add(inputPanel);
+        add(buttonPanel);
+        add(new JLabel("Result:", JLabel.CENTER));
+        add(resultLabel);
+
+        setVisible(true);
+    }
+
+    /**
+     * Handles button clicks and calls the conversion logic.
+     */
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String inputStr = inputField.getText().trim();
+
+        // 5. Handle invalid or empty inputs gracefully (TC4, TC5)
+        if (inputStr.isEmpty()) {
+            resultLabel.setText("Error: Input cannot be blank."); // TC4
+            return;
+        }
+
+        double temp;
+        try {
+            temp = Double.parseDouble(inputStr);
+        } catch (NumberFormatException ex) {
+            resultLabel.setText("Error: Invalid input. Please enter a number."); // TC5
+            return;
+        }
+
+        // 3. Perform respective conversion (TC1, TC2, TC3)
+        if (e.getSource() == toCelsiusButton) {
+            double celsius = fahrenheitToCelsius(temp);
+            resultLabel.setText(df.format(temp) + "°F = " + df.format(celsius) + "°C");
+        } else if (e.getSource() == toFahrenheitButton) {
+            double fahrenheit = celsiusToFahrenheit(temp);
+            resultLabel.setText(df.format(temp) + "°C = " + df.format(fahrenheit) + "°F");
+        }
+    }
+
+    /**
+     * F to C conversion formula
+     */
+    private double fahrenheitToCelsius(double fahrenheit) {
+        return (fahrenheit - 32) * 5 / 9;
+    }
+
+    /**
+     * C to F conversion formula
+     */
+    private double celsiusToFahrenheit(double celsius) {
+        return (celsius * 9 / 5) + 32;
+    }
+
+    // Main method to launch the application
+    public static void main(String[] args) {
+        // Run GUI construction on the Event Dispatch Thread (Swing best practice)
+        SwingUtilities.invokeLater(TemperatureConverter::new);
+    }
+}
+Ex : 14
+package application;
+
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import javafx.scene.media.MediaView;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javax.swing.JOptionPane;
+import javafx.scene.control.Label;
+
+import java.io.File;
+import java.net.MalformedURLException;
+
+public class Main extends Application {
+
+    // --- Configuration ---
+    // Change this to the actual path of your media file (e.g., MP4 or MP3)
+    private static final String MEDIA_FILE_NAME = "C:\\Users\\Ranjith Kumar\\Downloads\\unsupported.xyz"; 
+    // Example: private static final String MEDIA_URL = new File("C:/path/to/media/sample_media.mp4").toURI().toString();
+
+    // --- Media Components ---
+    private MediaPlayer mediaPlayer;
+    private MediaView mediaView;
+
+    @Override
+    public void start(Stage primaryStage) {
+        // 1. Set up JavaFX application structure & Load media file (TC4)
+        Media media = loadMediaFile();
+        
+        if (media == null) {
+            // If loadMediaFile failed, exit the application
+            primaryStage.setTitle("Media Player - ERROR");
+            primaryStage.setScene(new Scene(new Label("Error loading media file."), 300, 100));
+            primaryStage.show();
+            return;
+        }
+
+        // 3. Use MediaPlayer to control playback
+        mediaPlayer = new MediaPlayer(media);
+        
+        // Handle media errors (TC5)
+        mediaPlayer.setOnError(() -> {
+            System.err.println("Media Error: " + mediaPlayer.getError().getMessage());
+            // Update UI with error message if necessary
+        });
+        
+        // Optional: Display video in MediaView
+        mediaView = new MediaView(mediaPlayer);
+        
+        // 4. Create control buttons
+        Button playButton = new Button("▶ Play");
+        Button pauseButton = new Button("⏸ Pause");
+        Button stopButton = new Button("⏹ Stop");
+
+        // 5. Bind buttons to control methods
+        
+        // TC1: Click Play
+        playButton.setOnAction(e -> mediaPlayer.play());
+
+        // TC2: Click Pause
+        pauseButton.setOnAction(e -> mediaPlayer.pause());
+        
+        // TC3: Click Stop (Stops and resets to the beginning)
+        stopButton.setOnAction(e -> {
+            mediaPlayer.stop(); 
+            mediaPlayer.seek(mediaPlayer.getStartTime()); 
+        });
+
+        // Layout setup
+        BorderPane root = new BorderPane();
+        root.setPadding(new Insets(10));
+        
+        HBox controls = new HBox(10, playButton, pauseButton, stopButton);
+        controls.setAlignment(Pos.CENTER);
+        
+        // If it's a video file, display the MediaView in the center
+        if (media.getSource().toLowerCase().matches(".*\\.(mp4|avi|mov|flv)$")) {
+            root.setCenter(mediaView);
+            mediaView.setFitWidth(500); // Set size for video display
+        }
+        
+        root.setBottom(controls);
+        
+        Scene scene = new Scene(root, 600, 400);
+        primaryStage.setTitle("JavaFX Simple Media Player");
+        primaryStage.setScene(scene);
+        primaryStage.show();
+    }
+    
+    /**
+     * Attempts to create a Media object from a local file path.
+     * Handles file not found/malformed URL exceptions (TC4).
+     */
+    private Media loadMediaFile() {
+        try {
+            File mediaFile = new File(MEDIA_FILE_NAME);
+            if (!mediaFile.exists()) {
+                JOptionPane.showMessageDialog(null, "Error (TC4): Media file not found at: " + mediaFile.getAbsolutePath(), "Error", JOptionPane.ERROR_MESSAGE);
+                return null;
+            }
+            // Correctly converts the File path to a URI string for the Media class
+            String mediaUrl = mediaFile.toURI().toURL().toExternalForm();
+            return new Media(mediaUrl);
+        } catch (MalformedURLException e) {
+            System.err.println("Malformed URL: " + e.getMessage());
+            return null;
+        } catch (Exception e) {
+             System.err.println("General Error loading media: " + e.getMessage());
+            return null;
+        }
+    }
+    
+    @Override
+    public void stop() throws Exception {
+        // Clean up the media player when the application closes
+        if (mediaPlayer != null) {
+            mediaPlayer.dispose();
+        }
+        super.stop();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
+EX 15:
+package application;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.chart.*;
+import javafx.scene.control.Button;
+import javafx.scene.layout.*;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+import java.util.Random;
+
+public class Main extends Application {
+    private static final int MAX_POINTS = 20;
+    private int time = 0;
+    private final Random random = new Random();
+    private XYChart.Series<Number, Number> series = new XYChart.Series<>();
+    private Timeline timeline;
+
+    @Override
+    public void start(Stage stage) {
+        NumberAxis xAxis = new NumberAxis();
+        NumberAxis yAxis = new NumberAxis(0, 100, 10);
+        LineChart<Number, Number> chart = new LineChart<>(xAxis, yAxis);
+        chart.setTitle("Live Sensor Data");
+        chart.setLegendVisible(false);
+        chart.getData().add(series);
+
+        Button start = new Button("Start");
+        Button stop = new Button("Stop");
+        stop.setDisable(true);
+
+        start.setOnAction(e -> { timeline.play(); start.setDisable(true); stop.setDisable(false); });
+        stop.setOnAction(e -> { timeline.stop(); start.setDisable(false); stop.setDisable(true); });
+
+        timeline = new Timeline(new KeyFrame(Duration.seconds(1), e -> addPoint(xAxis)));
+        timeline.setCycleCount(Timeline.INDEFINITE);
+
+        HBox controls = new HBox(10, start, stop);
+        controls.setStyle("-fx-alignment: center; -fx-padding: 10;");
+
+        stage.setScene(new Scene(new BorderPane(chart, null, null, controls, null), 700, 500));
+        stage.setTitle("Real-Time Chart");
+        stage.show();
+    }
+
+    private void addPoint(NumberAxis xAxis) {
+        time++;
+        double value = random.nextDouble() * 200; 
+        series.getData().add(new XYChart.Data<>(time, value));
+        if (series.getData().size() > MAX_POINTS) series.getData().remove(0);
+        if (time > MAX_POINTS) {
+            xAxis.setLowerBound(time - MAX_POINTS);
+            xAxis.setUpperBound(time);
+        }
+        System.out.printf("t=%d, value=%.2f%n", time, value);
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+}
